@@ -81,8 +81,40 @@ lista = Elos(cidades)
 lista.insert_end("Pedro", 25, "7198855445")
 lista.insert_end("Jose", 18, "71944411488")
 lista.insert_end("Americo", 45, "1220000000")
-#lista.buscar("Americo")
-# lista.imprimir()
+lista.buscar("Americo")
+lista.imprimir()
 lista.qnt_fila()
 
+#=======================================================
 
+
+class No_Arvore:
+    def __init__(self, pessoa):
+        self.pessoa = pessoa
+        self.esquerda = None    
+        self.direita = None
+
+class Arvore:
+    def __init__(self):
+        self.raiz = None
+
+    def inserir(self, pessoa):
+        novo = No_Arvore(pessoa)
+        if self.raiz is None:
+            self.raiz = novo
+            return
+        atual = self.raiz
+        while True:
+            if novo.pessoa.nome < atual.pessoa.nome:
+                if atual.esquerda is None:
+                    atual.esquerda = novo
+                    break
+                else:
+                    atual = atual.esquerda
+
+            else:
+                if atual.direita is None:
+                    atual.direita = novo
+                    break
+                else:
+                    atual = atual.direita
